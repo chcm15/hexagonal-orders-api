@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Orders.Application\Orders.Application.csproj" />
+    <ProjectReference Include="..\..\src\Orders.Adapters.Persistence.InMemory\Orders.Adapters.Persistence.InMemory.csproj" />
+    <ProjectReference Include="..\..\src\Orders.Adapters.Payments.Fake\Orders.Adapters.Payments.Fake.csproj" />
+  </ItemGroup>
+
+</Project>

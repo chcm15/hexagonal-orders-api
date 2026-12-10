@@ -1,0 +1,34 @@
+# Local development only. The password below is an obvious development value, never a real secret.
+# To change it, copy .env.example to .env and set POSTGRES_PASSWORD (the .env file is ignored by git).
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orders -d orders"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Persistence__Provider: Postgres
+      Persistence__ApplyMigrationsOnStartup: "true"
+      ConnectionStrings__Orders: "Host=postgres;Port=5432;Database=orders;Username=orders;Password=${POSTGRES_PASSWORD:-dev_local}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

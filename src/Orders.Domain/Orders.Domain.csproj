@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The domain is plain C#: no package and no project references, on purpose. -->
+
+</Project>

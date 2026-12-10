@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Orders.Adapters.Payments.Fake/Orders.Adapters.Payments.Fake.csproj" />
+    <Project Path="src/Orders.Adapters.Persistence.InMemory/Orders.Adapters.Persistence.InMemory.csproj" />
+    <Project Path="src/Orders.Adapters.Persistence.Postgres/Orders.Adapters.Persistence.Postgres.csproj" />
+    <Project Path="src/Orders.Api/Orders.Api.csproj" />
+    <Project Path="src/Orders.Application/Orders.Application.csproj" />
+    <Project Path="src/Orders.Domain/Orders.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Orders.Adapters.Persistence.Postgres.Tests/Orders.Adapters.Persistence.Postgres.Tests.csproj" />
+    <Project Path="tests/Orders.Api.Tests/Orders.Api.Tests.csproj" />
+    <Project Path="tests/Orders.Application.Tests/Orders.Application.Tests.csproj" />
+    <Project Path="tests/Orders.Architecture.Tests/Orders.Architecture.Tests.csproj" />
+    <Project Path="tests/Orders.Domain.Tests/Orders.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
